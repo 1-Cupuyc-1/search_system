@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "abstract-search"
+version = "1.3.0"
+description = "Интеллектуальный подбор информации по теме из реферативных баз данных"
+requires-python = ">=3.10"
+dependencies = [
+    "requests>=2.31",
+    "numpy>=1.24",
+    "scikit-learn>=1.3",   # именно scikit-learn; пакет 'sklearn' на PyPI устарел
+]
+
+[project.optional-dependencies]
+semantic = ["sentence-transformers>=2.6"]
+dev = ["pytest"]
+
+[project.scripts]
+abstract-search = "abstract_search.cli:main"
+
+[tool.setuptools]
+packages = ["abstract_search"]
